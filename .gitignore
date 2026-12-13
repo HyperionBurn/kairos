@@ -1,0 +1,6 @@
+node_modules/
+dist/
+demo/app.bundle.js
+demo/app.bundle.js.map
+ai-transcripts/
+.env

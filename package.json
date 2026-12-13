@@ -1,0 +1,28 @@
+{
+  "name": "chart-maxx",
+  "version": "1.0.0",
+  "description": "Lean, zero-dependency, portable financial charting engine built from scratch in TypeScript",
+  "type": "module",
+  "main": "dist/chart-maxx.esm.js",
+  "module": "dist/chart-maxx.esm.js",
+  "types": "dist/types/index.d.ts",
+  "files": ["dist", "ports", "README.md"],
+  "exports": {
+    ".": {
+      "import": "./dist/chart-maxx.esm.js",
+      "types": "./dist/types/index.d.ts"
+    },
+    "./dist/*": "./dist/*"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "dev": "node scripts/dev.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "esbuild": "^0.25.1",
+    "typescript": "^5.8.2"
+  }
+}
