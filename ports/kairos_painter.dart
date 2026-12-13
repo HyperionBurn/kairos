@@ -1,9 +1,9 @@
-/// Flutter CustomPainter reference adapter for ChartMaxx's DisplayList.
+/// Flutter CustomPainter reference adapter for Kairos's DisplayList.
 ///
 /// 100% parity with `src/core/types.ts` RenderCommand union:
 /// Clear, Clip, Unclip, Rect, Line (with dash), Polyline (with dash),
 /// Polygon (fill + stroke), GradientArea, Circle, and Text (alpha + baseline).
-library chart_maxx_flutter;
+library kairos_flutter;
 
 import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
@@ -147,9 +147,9 @@ final class TextCmd extends RenderCommand {
   });
 }
 
-class ChartMaxxPainter extends CustomPainter {
+class KairosPainter extends CustomPainter {
   final List<RenderCommand> commands;
-  const ChartMaxxPainter(this.commands);
+  const KairosPainter(this.commands);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -384,6 +384,6 @@ class ChartMaxxPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant ChartMaxxPainter oldDelegate) =>
+  bool shouldRepaint(covariant KairosPainter oldDelegate) =>
       !identical(oldDelegate.commands, commands);
 }

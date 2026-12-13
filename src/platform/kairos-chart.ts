@@ -21,13 +21,13 @@ import { getTheme } from '../render/theme.ts';
 import { BrowserController } from './controller.ts';
 
 /**
- * ChartMaxx
+ * KairosChart
  *
  * Clean, self-contained, framework-agnostic public API.
  * Uses true on-demand requestAnimationFrame (0% idle CPU when no animation is active),
  * synchronous ResizeObserver painting (zero resize lag), and guaranteed full teardown on destroy().
  */
-export class ChartMaxx {
+export class KairosChart {
   #container: HTMLElement;
   #canvas: HTMLCanvasElement;
   #engine: ChartEngine;
@@ -39,7 +39,7 @@ export class ChartMaxx {
 
   constructor(container: HTMLElement, config: ChartConfig = {}) {
     if (!container) {
-      throw new Error('ChartMaxx: container element is required');
+      throw new Error('Kairos: container element is required');
     }
     this.#container = container;
     this.#engine = new ChartEngine(config);
@@ -49,7 +49,7 @@ export class ChartMaxx {
     this.#canvas.style.display = 'block';
     this.#canvas.style.width = '100%';
     this.#canvas.style.height = '100%';
-    this.#canvas.setAttribute('aria-label', `ChartMaxx chart for ${config.symbol ?? 'series'}`);
+    this.#canvas.setAttribute('aria-label', `Kairos chart for ${config.symbol ?? 'series'}`);
     this.#container.appendChild(this.#canvas);
 
     this.#renderer = new Canvas2DRenderer(this.#canvas);
@@ -274,7 +274,7 @@ export class ChartMaxx {
 
   #assertAlive(): void {
     if (this.#destroyed) {
-      throw new Error('ChartMaxx: instance has been destroyed');
+      throw new Error('Kairos: instance has been destroyed');
     }
   }
 }

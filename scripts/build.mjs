@@ -11,25 +11,25 @@ await esbuild.build({
   target: 'es2022',
   sourcemap: true,
   minify: true,
-  outfile: 'dist/chart-maxx.esm.js',
+  outfile: 'dist/kairos.esm.js',
 });
 
-// Sibling declaration shim so direct `import './dist/chart-maxx.esm.js'` works in strict TS harnesses
-writeFileSync('dist/chart-maxx.esm.d.ts', "export * from './types/index.js';\n", 'utf8');
+// Sibling declaration shim so direct `import './dist/kairos.esm.js'` works in strict TS harnesses
+writeFileSync('dist/kairos.esm.d.ts', "export * from './types/index.js';\n", 'utf8');
 
-// 2. IIFE global bundle for vanilla JS / drop-in <script> tag usage (window.ChartMaxxLib + window.ChartMaxx alias)
+// 2. IIFE global bundle for vanilla JS / drop-in <script> tag usage (window.KairosLib + window.Kairos)
 await esbuild.build({
   entryPoints: ['src/index.ts'],
   bundle: true,
   format: 'iife',
-  globalName: 'ChartMaxxLib',
+  globalName: 'KairosLib',
   target: 'es2022',
   sourcemap: true,
   minify: true,
   footer: {
-    js: 'if(typeof globalThis!=="undefined"&&globalThis.ChartMaxxLib&&!globalThis.ChartMaxx){globalThis.ChartMaxx=globalThis.ChartMaxxLib.ChartMaxx;}',
+    js: 'if(typeof globalThis!=="undefined"&&globalThis.KairosLib&&!globalThis.Kairos){globalThis.Kairos=globalThis.KairosLib.KairosChart;}',
   },
-  outfile: 'dist/chart-maxx.iife.js',
+  outfile: 'dist/kairos.iife.js',
 });
 
 // 3. Demo application bundle
@@ -43,4 +43,4 @@ await esbuild.build({
   outfile: 'demo/app.bundle.js',
 });
 
-console.log('Built dist/chart-maxx.esm.js, dist/chart-maxx.iife.js, and demo/app.bundle.js');
+console.log('Built dist/kairos.esm.js, dist/kairos.iife.js, and demo/app.bundle.js');

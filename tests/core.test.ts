@@ -234,8 +234,8 @@ test('Out-of-order historical bar insertion preserves viewport without layout ju
   );
 });
 
-test('Lifecycle & zero-leak proof: ChartMaxx.destroy() cleans up every listener, RAF, ResizeObserver, and canvas', async () => {
-  const { ChartMaxx } = await import('../src/platform/chart-maxx.ts');
+test('Lifecycle & zero-leak proof: KairosChart.destroy() cleans up every listener, RAF, ResizeObserver, and canvas', async () => {
+  const { KairosChart } = await import('../src/platform/kairos-chart.ts');
 
   let activeListeners = 0;
   let activeRafs = new Set<number>();
@@ -330,7 +330,7 @@ test('Lifecycle & zero-leak proof: ChartMaxx.destroy() cleans up every listener,
     };
 
     const container = makeEl() as unknown as HTMLElement;
-    const chart = new ChartMaxx(container, { symbol: 'BTCUSDT', timeframe: '1m' });
+    const chart = new KairosChart(container, { symbol: 'BTCUSDT', timeframe: '1m' });
     chart.setHistory(generateHistoricalBars(120, '1m', 65000, 12), '1m');
 
     assert.ok(activeListeners > 0);

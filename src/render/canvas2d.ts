@@ -11,7 +11,7 @@ const CSS_FONTS: Record<FontToken, string> = {
  * Canvas2DRenderer
  *
  * Stateless HTML5 Canvas2D backend consuming platform-agnostic RenderCommand[].
- * To port ChartMaxx to Flutter, replace only this ~140-line file with a
+ * To port Kairos to Flutter, replace only this file with a
  * Flutter CustomPainter switching on the exact same RenderCommand union.
  */
 export class Canvas2DRenderer {
@@ -25,7 +25,7 @@ export class Canvas2DRenderer {
     this.#canvas = canvas;
     const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) {
-      throw new Error('ChartMaxx: failed to acquire 2D canvas context');
+      throw new Error('Kairos: failed to acquire 2D canvas context');
     }
     this.#ctx = ctx;
   }

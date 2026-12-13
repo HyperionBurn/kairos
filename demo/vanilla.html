@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChartMaxx — Vanilla JS Embed</title>
+    <title>Kairos — Vanilla JS Embed</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,8 +26,8 @@
   </head>
   <body>
     <header>
-      <h1>ChartMaxx — Vanilla JS Embed</h1>
-      <p>Zero framework · Zero bundler · <code>&lt;script src="../dist/chart-maxx.iife.js"&gt;</code></p>
+      <h1>Kairos — Vanilla JS Embed</h1>
+      <p>Zero framework · Zero bundler · <code>&lt;script src="../dist/kairos.iife.js"&gt;</code></p>
     </header>
     <div class="bar" id="controls">
       <button id="btn-clock" onclick="if(!chart.isDestroyed) chart.setTimeWarp('clock')">Clock</button>
@@ -38,16 +38,16 @@
     </div>
     <div id="vanilla-chart"></div>
 
-    <script src="../dist/chart-maxx.iife.js"></script>
+    <script src="../dist/kairos.iife.js"></script>
     <script>
-      const { ChartMaxx, generateHistoricalBars, SimulatedLiveFeed } = window.ChartMaxxLib;
+      const { KairosChart, generateHistoricalBars, SimulatedLiveFeed } = window.KairosLib;
       const mount = document.getElementById('vanilla-chart');
       let chart = null;
       let feed = null;
 
       function initAll() {
         mount.textContent = '';
-        chart = new ChartMaxx(mount, {
+        chart = new KairosChart(mount, {
           symbol: 'BTCUSDT',
           timeframe: '1m',
           features: { timeWarpMode: 'entropy', timeWarpStrength: 0.75, showQuantumField: true }
@@ -65,7 +65,7 @@
       function destroyAll() {
         feed?.stop();
         chart?.destroy();
-        mount.textContent = 'ChartMaxx instance destroyed cleanly (0 listeners, 0 RAFs, 0 observers).';
+        mount.textContent = 'Kairos instance destroyed cleanly (0 listeners, 0 RAFs, 0 observers).';
         ['btn-clock', 'btn-warp', 'btn-theme', 'btn-destroy'].forEach((id) => (document.getElementById(id).disabled = true));
         document.getElementById('btn-reinit').disabled = false;
       }

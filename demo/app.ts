@@ -1,8 +1,8 @@
 import {
   BinanceLiveFeed,
   ChartFeatures,
-  ChartMaxx,
   ChartStyle,
+  KairosChart,
   SimulatedLiveFeed,
   StateSnapshot,
   TimeWarpMode,
@@ -58,14 +58,14 @@ const sharedFeatures: ChartFeatures = {
 
 let simFeed: SimulatedLiveFeed | null = null;
 let binanceFeed: BinanceLiveFeed | null = null;
-let chart: ChartMaxx | null = null;
+let chart: KairosChart | null = null;
 let lastLoadedHistory: ReturnType<typeof generateHistoricalBars> = [];
 
 interface MultiSlot {
   symbol: string;
   cellEl: HTMLElement;
   tagEl: HTMLElement;
-  chart: ChartMaxx;
+  chart: KairosChart;
   binance: BinanceLiveFeed | null;
   sim: SimulatedLiveFeed | null;
   unsub: () => void;
@@ -78,8 +78,8 @@ function activeTheme(): 'dark' | 'light' {
   return document.body.classList.contains('light') ? 'light' : 'dark';
 }
 
-function createChart(target: HTMLElement, symbol: string, isPrimary = true): ChartMaxx {
-  const instance = new ChartMaxx(target, {
+function createChart(target: HTMLElement, symbol: string, isPrimary = true): KairosChart {
+  const instance = new KairosChart(target, {
     symbol,
     timeframe: currentTimeframe,
     style: currentStyle,
@@ -101,7 +101,7 @@ function stopPrimaryFeeds(): void {
 }
 
 function startFeedOnInstance(
-  targetChart: ChartMaxx,
+  targetChart: KairosChart,
   symbol: string,
   mode: 'binance' | 'simulated',
   isPrimary: boolean,
@@ -284,12 +284,12 @@ function exitMultiGrid(): void {
   startPrimaryFeed();
 }
 
-function activeCharts(): ChartMaxx[] {
+function activeCharts(): KairosChart[] {
   if (layoutMode === '3x') return multiSlots.map((s) => s.chart);
   return chart && !chart.isDestroyed ? [chart] : [];
 }
 
-function focusedChart(): ChartMaxx | null {
+function focusedChart(): KairosChart | null {
   if (layoutMode === '3x') {
     return multiSlots[focusedMultiIndex]?.chart ?? null;
   }

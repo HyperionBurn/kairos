@@ -1,5 +1,5 @@
-// Public Library Entry Point — ChartMaxx
-export { ChartMaxx } from './platform/chart-maxx.ts';
+// Public Library Entry Point — Kairos
+export { KairosChart } from './platform/kairos-chart.ts';
 
 // Portable Core Exports (zero DOM — runs in Node, Web Workers, or maps 1:1 to Flutter)
 export { ChartEngine, computeLayout } from './core/state.ts';

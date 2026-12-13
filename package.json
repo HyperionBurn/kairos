@@ -1,15 +1,15 @@
 {
-  "name": "chart-maxx",
+  "name": "kairos-chart",
   "version": "1.0.0",
-  "description": "Lean, zero-dependency, portable financial charting engine built from scratch in TypeScript",
+  "description": "Kairos — Markets don't move on clock time. Neither should your chart. Zero-dependency, portable financial charting engine.",
   "type": "module",
-  "main": "dist/chart-maxx.esm.js",
-  "module": "dist/chart-maxx.esm.js",
+  "main": "dist/kairos.esm.js",
+  "module": "dist/kairos.esm.js",
   "types": "dist/types/index.d.ts",
   "files": ["dist", "ports", "README.md"],
   "exports": {
     ".": {
-      "import": "./dist/chart-maxx.esm.js",
+      "import": "./dist/kairos.esm.js",
       "types": "./dist/types/index.d.ts"
     },
     "./dist/*": "./dist/*"

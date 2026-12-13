@@ -1,16 +1,18 @@
-# ChartMaxx
+# Kairos
 
-**An information-theoretic, zero-dependency, portable financial charting engine built from scratch in TypeScript.**
+> **Markets don't move on clock time. Neither should your chart.**
+
+An information-theoretic, zero-dependency, portable financial charting engine built from scratch in TypeScript.
 
 No Chart.js · No TradingView Lightweight Charts · No uPlot · No React/Vue/Angular · **0 runtime dependencies** · **~64 KB minified (~20 KB gzipped)** · **0% idle CPU** · **Flutter `CustomPainter` ready**.
 
 ---
 
-## Why ChartMaxx Exists
+## Why Kairos
 
-Every mainstream financial charting library treats all candles equally on a rigid uniform X-axis, stops dead at `now`, and silently glues over dropped WebSocket intervals.
+In ancient Greek, *Chronos* is mechanical wall-clock time; **Kairos** is *meaningful, decisive time*.
 
-**ChartMaxx** replaces those passive assumptions with one unified, engine-native thesis: **Information-Theoretic & Integrity-First Charting**.
+Every mainstream financial charting library locks price action onto a rigid uniform X-axis, stops dead at `now`, and silently glues over dropped WebSocket intervals. **Kairos** replaces those passive assumptions with one unified, engine-native thesis: **Information-Theoretic & Integrity-First Charting**.
 
 ### 1. Elastic Time-Warp Coordinate Space (`Clock` ↔ `Volume` ↔ `Entropy`)
 Standard charts waste 80% of horizontal space on low-volume sideways chop while crushing decisive breakouts into a few pixels.
@@ -32,7 +34,7 @@ In [`src/core/quantum.ts`](src/core/quantum.ts), the exact same rolling Shannon 
 In [`src/core/store.ts`](src/core/store.ts):
 - Explicit missing-interval **Gap Seams** (`⋮ 5m gap`) instead of silently gluing across dropped data.
 - Idempotent duplicate suppression, $O(\log N)$ out-of-order reconciliation without viewport jumps, timestamp-anchored historical `mergeBackfill()` that never clobbers fresher live closes, intra-push `high`/`low` wick capture, Unix seconds ↔ milliseconds auto-normalization, and lossless upward timeframe aggregation.
-- Built-in **Chaos Edge-Case Deck** (`+ Duplicate`, `+ Out-of-Order`, `+ 5-Bar Gap`, `Reconnect`, `Test destroy() & Re-init`) plus **`3× Live`** multi-symbol mode (`BTCUSDT`, `ETHUSDT`, `SOLUSDT` running as 3 isolated `ChartMaxx` instances).
+- Built-in **Chaos Edge-Case Deck** (`+ Duplicate`, `+ Out-of-Order`, `+ 5-Bar Gap`, `Reconnect`, `Test destroy() & Re-init`) plus **`3× Live`** multi-symbol mode (`BTCUSDT`, `ETHUSDT`, `SOLUSDT` running as 3 isolated `KairosChart` instances).
 
 ---
 
@@ -50,7 +52,7 @@ flowchart LR
   Quantum --> Engine
   Engine --> Scene["SceneBuilder O(visible) -> RenderCommand[]"]
   Scene --> Web["Canvas2DRenderer (HTML5 Web)"]
-  Scene --> Flutter["ChartMaxxPainter (Flutter CustomPainter)"]
+  Scene --> Flutter["KairosPainter (Flutter CustomPainter)"]
 ```
 
 ```text
@@ -68,14 +70,14 @@ src/
 │   └── theme.ts               # Obsidian (Dark), Alabaster (Light), and custom ChartTheme support
 ├── platform/
 │   ├── controller.ts          # Focus-scoped keyboard, mouse/touch pan, pinch-zoom, long-press, ResizeObserver
-│   └── chart-maxx.ts          # Public API with true on-demand RAF (0% idle CPU) & clean destroy()
+│   └── kairos-chart.ts        # Public API with true on-demand RAF (0% idle CPU) & clean destroy()
 └── feeds/
     ├── binance.ts             # Live public Binance REST + WS (exact vol delta, wicks, #runId, backfill)
     ├── twelvedata.ts          # Optional Twelve Data REST + WS (UTC, 1d parsing, backend-proxy security note)
     └── simulator.ts           # Deterministic 1Hz simulator + Chaos injector
 
 ports/
-└── chart_maxx_painter.dart    # Full 10-command Flutter CustomPainter reference (outer clip, dash guard, FontToken)
+└── kairos_painter.dart        # Full 10-command Flutter CustomPainter reference (outer clip, dash guard, FontToken)
 ```
 
 ---
@@ -106,9 +108,9 @@ npm run dev        # Starts dev server at http://127.0.0.1:4173 (demo + vanilla.
 
 ### TypeScript / ESM
 ```ts
-import { ChartMaxx } from 'chart-maxx';
+import { KairosChart } from 'kairos-chart';
 
-const chart = new ChartMaxx(document.getElementById('mount')!, {
+const chart = new KairosChart(document.getElementById('mount')!, {
   symbol: 'BTCUSDT',
   timeframe: '1m',
   theme: 'dark',          // 'dark' | 'light' | Partial<ChartTheme>
@@ -126,9 +128,9 @@ chart.destroy();
 ```
 
 ### Vanilla JS (Zero Bundler)
-Drop `<script src="./dist/chart-maxx.iife.js"></script>` into any page (see [`demo/vanilla.html`](demo/vanilla.html)):
+Drop `<script src="./dist/kairos.iife.js"></script>` into any page (see [`demo/vanilla.html`](demo/vanilla.html)):
 ```js
-const chart = new window.ChartMaxx(document.getElementById('mount'), { symbol: 'BTCUSDT' });
+const chart = new window.Kairos(document.getElementById('mount'), { symbol: 'BTCUSDT' });
 ```
 
 ---
@@ -138,9 +140,9 @@ const chart = new window.ChartMaxx(document.getElementById('mount'), { symbol: '
 | Check | Result |
 | :--- | :--- |
 | **`npm run typecheck`** | **0 errors** (strict TypeScript, verified across `Bundler` / `NodeNext`) |
-| **`npm test`** | **25 / 25 suites passing** in ~250ms |
+| **`npm test`** | **25 / 25 suites passing** in ~280ms |
 | **10,000-bar headless DisplayList** | **~24ms** end-to-end in Node.js (zero DOM, $O(\text{visible})$ commands) |
-| **50,000-bar 100 live ticks** | **~62ms total (~0.62ms/tick)** via bit-identical $O(1)$ tail metrics |
+| **50,000-bar 100 live ticks** | **~63ms total (~0.63ms/tick)** via bit-identical $O(1)$ tail metrics |
 | **Live Canvas2D paint** | **0.20ms–0.40ms** per frame, **0% idle CPU** (true on-demand RAF) |
 | **`destroy()` leak proof** | Automated assertion: **0** listeners, **0** RAFs, **0** ResizeObservers, detached `0×0` canvas |
 

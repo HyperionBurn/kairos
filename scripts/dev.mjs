@@ -27,11 +27,14 @@ const ctxLib = await esbuild.context({
   entryPoints: ['src/index.ts'],
   bundle: true,
   format: 'iife',
-  globalName: 'ChartMaxxLib',
+  globalName: 'KairosLib',
   target: 'es2022',
   sourcemap: true,
   minify: true,
-  outfile: 'dist/chart-maxx.iife.js',
+  footer: {
+    js: 'if(typeof globalThis!=="undefined"&&globalThis.KairosLib&&!globalThis.Kairos){globalThis.Kairos=globalThis.KairosLib.KairosChart;}',
+  },
+  outfile: 'dist/kairos.iife.js',
 });
 
 await ctxDemo.watch();
@@ -68,5 +71,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(port, '127.0.0.1', () => {
-  console.log(`ChartMaxx dev server running at http://127.0.0.1:${port}`);
+  console.log(`Kairos dev server running at http://127.0.0.1:${port}`);
 });

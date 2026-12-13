@@ -1,5 +1,5 @@
 /**
- * ChartMaxx Core Types
+ * Kairos Core Types
  * 100% platform-agnostic (zero DOM, zero Canvas2D, zero browser globals).
  * Designed for direct 1:1 porting to Dart/Flutter.
  */
