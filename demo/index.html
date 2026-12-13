@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChartMaxx — Elastic Entropy & Quantum Probability Chart Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>ChartMaxx</span>
+        </div>
+
+        <select id="symbol-select" class="select" aria-label="Symbol">
+          <option value="BTCUSDT">BTCUSDT</option>
+          <option value="ETHUSDT">ETHUSDT</option>
+          <option value="SOLUSDT">SOLUSDT</option>
+        </select>
+
+        <div class="seg-group" id="tf-group" role="group" aria-label="Timeframe">
+          <button class="btn active" data-tf="1m">1m</button>
+          <button class="btn" data-tf="5m">5m</button>
+          <button class="btn" data-tf="15m">15m</button>
+          <button class="btn" data-tf="1h">1h</button>
+        </div>
+
+        <div class="seg-group" id="style-group" role="group" aria-label="Chart style">
+          <button class="btn active" data-style="candles">Candles</button>
+          <button class="btn" data-style="hollow">Hollow</button>
+          <button class="btn" data-style="line">Line</button>
+          <button class="btn" data-style="area">Area</button>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="warp-control" title="Elastic Time-Warp Coordinate Space">
+          <div class="seg-group" id="warp-group" role="group" aria-label="Time-Warp mode">
+            <button class="btn active" data-warp="clock">Clock</button>
+            <button class="btn" data-warp="volume">Volume</button>
+            <button class="btn" data-warp="entropy">Entropy</button>
+          </div>
+          <input
+            id="warp-slider"
+            class="warp-slider"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Time-Warp Strength"
+          />
+          <span id="warp-pct" class="warp-pct">0%</span>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="seg-group" role="group" aria-label="Layers">
+          <button class="btn active" id="toggle-quantum">Quantum</button>
+          <button class="btn active" id="toggle-ema">EMA 20</button>
+          <button class="btn active" id="toggle-gaps">Gaps</button>
+        </div>
+
+        <div class="seg-group" id="layout-group" role="group" aria-label="Layout">
+          <button class="btn active" data-layout="1x">1×</button>
+          <button class="btn" data-layout="3x" title="Stream BTC, ETH, and SOL simultaneously in 3 independent ChartMaxx instances">3× Live</button>
+        </div>
+
+        <button class="btn btn-outline" id="btn-theme">Light</button>
+        <button class="btn btn-outline" id="btn-reset">Fit</button>
+
+        <div class="spacer"></div>
+
+        <button id="feed-toggle" class="status-pill" title="Click to switch between Live Binance WebSocket and Deterministic Simulator">
+          <span class="status-led"></span>
+          <span id="feed-label">CONNECTING…</span>
+        </button>
+      </header>
+
+      <main class="workspace">
+        <section class="chart-stage" id="chart-stage">
+          <div id="chart-mount"></div>
+          <div id="multi-grid" class="multi-grid hidden">
+            <div class="multi-cell"><div class="multi-tag">BTCUSDT · LIVE</div><div id="mount-btc" class="multi-mount"></div></div>
+            <div class="multi-cell"><div class="multi-tag">ETHUSDT · LIVE</div><div id="mount-eth" class="multi-mount"></div></div>
+            <div class="multi-cell"><div class="multi-tag">SOLUSDT · LIVE</div><div id="mount-sol" class="multi-mount"></div></div>
+          </div>
+          <div id="ohlc-hud" class="ohlc-hud"></div>
+          <button id="btn-jump-live" class="floating-pill hidden">Live →</button>
+          <button id="btn-auto-scale" class="floating-pill auto-pill hidden">AUTO</button>
+        </section>
+
+        <aside class="inspector">
+          <div class="panel-section">
+            <div class="section-title">
+              <span>Quantum Entropy Field</span>
+              <span id="regime-badge" class="regime-badge transitional">TRANSITIONAL</span>
+            </div>
+            <div class="metric-row">
+              <span>Shannon Entropy H</span>
+              <strong id="entropy-val">0.00</strong>
+            </div>
+            <div class="metric-row">
+              <span>Analog Bias</span>
+              <strong id="bias-val">0%</strong>
+            </div>
+            <div class="bias-bar-wrap">
+              <div class="bias-bar-center"></div>
+              <div id="bias-bar-fill" class="bias-bar-fill"></div>
+            </div>
+            <div id="analog-list" class="analog-list"></div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-title">
+              <span>Stream Integrity</span>
+              <span id="bar-count-label">0 bars</span>
+            </div>
+            <div class="telemetry-grid">
+              <div class="tele-card">
+                <div class="tele-label">Events</div>
+                <div class="tele-val" id="t-events">0</div>
+              </div>
+              <div class="tele-card">
+                <div class="tele-label">Out-of-Order</div>
+                <div class="tele-val" id="t-ooo">0</div>
+              </div>
+              <div class="tele-card">
+                <div class="tele-label">Dupes Ignored</div>
+                <div class="tele-val" id="t-dupes">0</div>
+              </div>
+              <div class="tele-card">
+                <div class="tele-label">Gaps Detected</div>
+                <div class="tele-val" id="t-gaps">0</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-section">
+            <div class="section-title">
+              <span>Chaos Edge-Case Deck</span>
+            </div>
+            <div class="chaos-grid">
+              <button class="chaos-btn" id="chaos-dupe">+ Duplicate</button>
+              <button class="chaos-btn" id="chaos-ooo">+ Out-of-Order</button>
+              <button class="chaos-btn" id="chaos-gap">+ 5-Bar Gap</button>
+              <button class="chaos-btn" id="chaos-reconnect">Reconnect</button>
+            </div>
+            <button class="btn btn-outline" id="btn-lifecycle" style="width: 100%; margin-top: 2px;">
+              Test destroy() &amp; Re-init
+            </button>
+          </div>
+
+          <div class="hint-footer">
+            <div id="perf-line" class="perf-line">0.0ms paint · 0/0 visible · 0 cmds</div>
+            <div>Click analog to glide · Shift+Drag to query · ←/→ pan · +/- zoom · Space fit</div>
+            <div class="footer-links">
+              <span>Canvas2D · Zero deps</span>
+              <a href="./vanilla.html" target="_blank">Vanilla Embed ↗</a>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script type="module" src="./app.bundle.js"></script>
+  </body>
+</html>

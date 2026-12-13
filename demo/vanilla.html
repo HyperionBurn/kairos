@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChartMaxx — Vanilla JS Embed</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      body { background: #000; color: #fafafa; font-family: "IBM Plex Sans", -apple-system, sans-serif; padding: 28px; -webkit-font-smoothing: antialiased; }
+      header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 12px; }
+      h1 { font-size: 15px; font-weight: 600; letter-spacing: -0.02em; }
+      p { color: #8e8e98; font-size: 12px; }
+      code { font-family: "IBM Plex Mono", ui-monospace, monospace; color: #d4d4d8; }
+      .bar { display: flex; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+      button { background: transparent; color: #a1a1aa; border: 1px solid rgba(255,255,255,0.16); padding: 5px 11px; border-radius: 4px; cursor: pointer; font-size: 11px; font-weight: 500; transition: all 120ms ease; }
+      button:hover:not(:disabled) { background: #fff; color: #000; border-color: #fff; }
+      button:disabled { opacity: 0.35; cursor: not-allowed; }
+      #vanilla-chart { width: 100%; height: 480px; border: 1px solid rgba(255,255,255,0.14); border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #8e8e98; font-family: "IBM Plex Mono", monospace; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>ChartMaxx — Vanilla JS Embed</h1>
+      <p>Zero framework · Zero bundler · <code>&lt;script src="../dist/chart-maxx.iife.js"&gt;</code></p>
+    </header>
+    <div class="bar" id="controls">
+      <button id="btn-clock" onclick="if(!chart.isDestroyed) chart.setTimeWarp('clock')">Clock</button>
+      <button id="btn-warp" onclick="if(!chart.isDestroyed) chart.setTimeWarp('entropy', 1)">Entropy Warp</button>
+      <button id="btn-theme" onclick="if(!chart.isDestroyed) chart.setTheme(chart.getSnapshot().theme === 'dark' ? 'light' : 'dark')">Invert Theme</button>
+      <button id="btn-destroy" onclick="destroyAll()">Destroy</button>
+      <button id="btn-reinit" onclick="initAll()" disabled>Re-init</button>
+    </div>
+    <div id="vanilla-chart"></div>
+
+    <script src="../dist/chart-maxx.iife.js"></script>
+    <script>
+      const { ChartMaxx, generateHistoricalBars, SimulatedLiveFeed } = window.ChartMaxxLib;
+      const mount = document.getElementById('vanilla-chart');
+      let chart = null;
+      let feed = null;
+
+      function initAll() {
+        mount.textContent = '';
+        chart = new ChartMaxx(mount, {
+          symbol: 'BTCUSDT',
+          timeframe: '1m',
+          features: { timeWarpMode: 'entropy', timeWarpStrength: 0.75, showQuantumField: true }
+        });
+        const history = generateHistoricalBars(300, '1m', 68400, 777);
+        chart.setHistory(history, '1m');
+        feed = new SimulatedLiveFeed(history[history.length - 1], '1m', {
+          onTick: (tick) => { if (chart && !chart.isDestroyed) chart.updateTick(tick); }
+        });
+        feed.start(1000);
+        ['btn-clock', 'btn-warp', 'btn-theme', 'btn-destroy'].forEach((id) => (document.getElementById(id).disabled = false));
+        document.getElementById('btn-reinit').disabled = true;
+      }
+
+      function destroyAll() {
+        feed?.stop();
+        chart?.destroy();
+        mount.textContent = 'ChartMaxx instance destroyed cleanly (0 listeners, 0 RAFs, 0 observers).';
+        ['btn-clock', 'btn-warp', 'btn-theme', 'btn-destroy'].forEach((id) => (document.getElementById(id).disabled = true));
+        document.getElementById('btn-reinit').disabled = false;
+      }
+
+      initAll();
+    </script>
+  </body>
+</html>
